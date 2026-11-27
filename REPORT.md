@@ -231,7 +231,7 @@ bootstrap over questions (5,000 resamples).
 
 ## 6. Implementation and GitHub source-code walkthrough
 
-The repository (https://github.com/imdevshah/ragtear) has two layers. The root holds the ingestion pipeline. `crd/`
+The repository (https://github.com/imdevshah/ragtear/tree/testbranch) has two layers. The root holds the ingestion pipeline. `crd/`
 holds the measurement system. `results/` holds every table, figure and per-run score used in this report.
 
 ```
