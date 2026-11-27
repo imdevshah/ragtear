@@ -111,7 +111,7 @@ the last acknowledgement → audit → raw logs in `runs_crd/<run>/` → `score.
 | Pipeline container | Python 3.11, Java 17, Spark 3.5.1, PyTorch 2.6.0 CPU | Built from `Dockerfile` + `requirements.txt`; Java path is architecture-neutral (amd64 and arm64) |
 | Experiment environment | Python 3.13.7 venv | `requirements-crd.txt`: chromadb 1.5.9, hnswlib 0.8.0, sentence-transformers 6.3.0, transformers 5.22.2, torch 2.15.0, numpy, pandas, scipy, matplotlib, locust 2.47.0, httpx |
 | LLM | Ollama 0.40.16 with `qwen3:8b` | Only for the answer-level evaluation (`--skip-llm` skips it) |
-| Network | Hugging Face (model download, first run); Wikimedia (only to capture a new dataset) | |
+| Network | Hugging Face (model download, first run); Wikimedia (only to capture a new dataset) |
 
 The exact environment of the last run is recorded in `results/environment.json`.
 
@@ -128,7 +128,7 @@ ollama pull qwen3:8b          # only for the answer-level evaluation
 `run_all.sh` performs, in order (every step is resumable: finished runs are skipped):
 
 | Step | What runs | Output | Time (laptop) |
-|---|---|---|---|
+|---|---|---|
 | 1 | venv + `pip install -r requirements-crd.txt`; `docker compose up chroma` | environment | ~5 min first time |
 | 2 | `crd/precompute.py`, `crd/qvecs.py`, `crd/twins.py` | `artifacts/` | ~10 min |
 | 3 | `python -m unittest tests.test_crd` | 12 tests pass | seconds |
@@ -140,15 +140,15 @@ ollama pull qwen3:8b          # only for the answer-level evaluation
 ### Where each report result comes from
 
 | Report item | Suite / command | Result file | Figure |
-|---|---|---|---|
+|---|---|---|
 | Pure degradation (ABA grid, flush and `ef_search` sweeps) | `crd.suite aba` | `results/aba.csv` | Fig. 1 |
 | Visibility lag | `crd.suite vis` | `results/vis.csv` | Fig. 2 |
-| Natural workload, matched idle baseline | `crd.suite natural` | `results/natural.csv` | |
+| Natural workload, matched idle baseline | `crd.suite natural` | `results/natural.csv` |
 | Mitigations (write-lock, read-epoch, paced) | `crd.suite mitig`, `crd.suite paced` | `results/natural.csv` | Fig. 3 |
-| Flicker and `get`-vs-`query` visibility | `crd.suite consist` | `results/consistency.csv` | |
+| Flicker and `get`-vs-`query` visibility | `crd.suite consist` | `results/consistency.csv` |
 | Scale (100k/200k) and embedded mode | `crd.suite scale`, `crd.suite embedded` | `results/aba.csv` | Fig. 5 |
 | `hnswlib` contrast + matched static control | `crd.suite contrast`, `crd.contrast_static` | `results/contrast_per_run.csv` | Fig. 7 |
-| Locust cross-check | `crd.locust_run` | `results/run_scores/locust_*` | |
+| Locust cross-check | `crd.locust_run` | `results/run_scores/locust_*` |
 | Answer quality | `crd.answer_eval` | `results/answer_summary.csv` | Fig. 4 |
 | Real pipeline | `crd.e2e`, `crd.e2e_report` | `results/e2e_report.csv` | Fig. 6 |
 
@@ -228,15 +228,11 @@ tested above, and every saved run was re-scored with it. Limits of the study are
 
 ### Ownership
 
-> **To be completed by the team before submission.** The proposal assigned the work below; record who
-> implemented each part.
+| Area | Proposal role | Implemented in |
+|---|---|---|
+| Wikipedia capture, Kafka, Spark streaming pipeline, dataset and its validation | Member 1 | `wiki_producer.py`, `stream_job.py`, `sink.py`, `common.py`, `prepare_dataset.py`, `verify.py`, `complete_task1.ps1`, `tests/test_pipeline.py`, `tests/test_dataset.py` |
+| Chroma instrumentation, concurrent write harness | Member 2 | `crd/harness.py`, `crd/data.py`, `crd/precompute.py`, `crd/qvecs.py`, `crd/twins.py`, `crd/contrast*.py` |
+| Query load (Locust), CRD metric | Member 3 | `crd/locustfile.py`, `crd/locust_run.py`, `crd/score.py`, `tests/test_crd.py` |
+| Result analysis, write-lock and read-epoch (plus pacing) mitigations | Member 4 | `crd/analyze.py`, `crd/plots.py`, `crd/rwlock.py`, mitigation code in `crd/harness.py`, `crd/suite.py` |
+| Ollama integration, end-to-end runs, documentation | Member 5 | `crd/answer_eval.py`, `make_questions.py`, `crd/e2e.py`, `crd/e2e_report.py`, `run_all.sh`, `REPORT.md`, this README |
 
-| Area | Proposal role | Implemented in | Owner |
-|---|---|---|---|
-| Wikipedia capture, Kafka, Spark streaming pipeline, dataset and its validation | Member 1 | `wiki_producer.py`, `stream_job.py`, `sink.py`, `common.py`, `prepare_dataset.py`, `verify.py`, `complete_task1.ps1`, `tests/test_pipeline.py`, `tests/test_dataset.py` | *TBD* |
-| Chroma instrumentation, concurrent write harness | Member 2 | `crd/harness.py`, `crd/data.py`, `crd/precompute.py`, `crd/qvecs.py`, `crd/twins.py`, `crd/contrast*.py` | *TBD* |
-| Query load (Locust), CRD metric | Member 3 | `crd/locustfile.py`, `crd/locust_run.py`, `crd/score.py`, `tests/test_crd.py` | *TBD* |
-| Result analysis, write-lock and read-epoch (plus pacing) mitigations | Member 4 | `crd/analyze.py`, `crd/plots.py`, `crd/rwlock.py`, mitigation code in `crd/harness.py`, `crd/suite.py` | *TBD* |
-| Ollama integration, end-to-end runs, documentation | Member 5 | `crd/answer_eval.py`, `make_questions.py`, `crd/e2e.py`, `crd/e2e_report.py`, `run_all.sh`, `REPORT.md`, this README | *TBD* |
-
-Not implemented: thread-level HNSW instrumentation inside Chroma (all timing is client-side); see `REPORT.md` §11.
