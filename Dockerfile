@@ -27,6 +27,10 @@ RUN python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/
     && python -m pip check
 RUN apt-get update && apt-get install -y --no-install-recommends procps \
     && rm -rf /var/lib/apt/lists/*
+# Architecture-neutral Java location (the amd64-only path above does not exist on arm64 / Apple Silicon).
+RUN ln -sfn "$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")" /usr/lib/jvm/default-java
+ENV JAVA_HOME=/usr/lib/jvm/default-java \
+    PATH="/usr/lib/jvm/default-java/bin:${PATH}"
 COPY --chown=app:app *.py ./
 RUN mkdir -p /app/data /app/runs /home/app/.cache/huggingface /home/app/.ivy2 \
     && chown -R app:app /app /home/app

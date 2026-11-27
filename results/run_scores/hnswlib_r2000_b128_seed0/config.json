@@ -1,0 +1,28 @@
+{
+  "name": "hnswlib_r2000_b128_seed0",
+  "engine": "hnswlib",
+  "mode": "concurrent",
+  "mitigation": "none",
+  "writes": "decoy",
+  "targets": "baseline",
+  "rate": 2000.0,
+  "batch": 128,
+  "n_write": 30000,
+  "n_baseline": 12866,
+  "k": 10,
+  "qps": 120.0,
+  "seed": 0,
+  "ef_search": 50,
+  "sync_threshold": 0,
+  "pre_s": 8,
+  "post_s": 8,
+  "scale_n": 0,
+  "audit": {
+    "expected_count": 42866,
+    "actual_count": 42866,
+    "self_query_missing": 84,
+    "self_query_checked": 4286
+  },
+  "writer_threads": 2,
+  "n_batches": 235
+}

@@ -1,0 +1,23 @@
+{
+  "run": "vis_r5000_b128_q0_seed2",
+  "n_queries": 0,
+  "n_errors": 0,
+  "latency_ms_p50": NaN,
+  "latency_ms_p95": NaN,
+  "latency_ms_mean": NaN,
+  "pairs": 0,
+  "pairs_differ": 0,
+  "pairs_differ_no_concurrent_ack": 0,
+  "recall_ack": NaN,
+  "visibility_lag_ms_p50": 25.184771002386697,
+  "visibility_lag_ms_p95": 55.010010444675544,
+  "visibility_lag_ms_max": 118.81312500918284,
+  "batches_never_visible": 0,
+  "batches_unprobeable": 0,
+  "write_throughput_vps": 1905.367501312689,
+  "write_latency_ms_p50": 59.46887498430442,
+  "write_latency_ms_p95": 93.0888626491651,
+  "freshness_ms_mean": 679.3180729482629,
+  "freshness_ms_p95": 1267.7844876729068,
+  "write_wait_ms_p95": 0.0
+}

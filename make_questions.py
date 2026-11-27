@@ -46,6 +46,7 @@ def ask(model, title, passage, timeout=120):
         "prompt": PROMPT.format(title=title, passage=passage),
         "stream": False,
         "format": "json",
+        "think": False,
         "options": {"temperature": 0, "seed": 42},
     })
     r.raise_for_status()

@@ -1,0 +1,12 @@
+{
+  "run": "idle_read_epoch_n2000_ef50_s1000_seed2",
+  "n_queries": 378,
+  "n_errors": 0,
+  "latency_ms_p50": 106.65252050966956,
+  "latency_ms_p95": 117.73114817769965,
+  "latency_ms_mean": 105.79035183348294,
+  "pairs": 28,
+  "pairs_differ": 0,
+  "pairs_differ_no_concurrent_ack": 0,
+  "recall_ack": 0.9923280423280424
+}
