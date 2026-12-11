@@ -1,5 +1,5 @@
 # Ragtear
-
+ 
 Retrieval Degradation Under Concurrent Write Load in Streaming RAG Systems.
 Task 1 implements Wikipedia -> Kafka -> Spark -> Chroma ingestion.
 
